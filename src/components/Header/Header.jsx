@@ -11,6 +11,8 @@ const Header = () => {
         0
     );
 
+    const displayCount = cartCount > 9 ? '9+' : cartCount;
+
     return (
         <header className="header">
             <div className="container header-container">
@@ -31,14 +33,14 @@ const Header = () => {
                         </Link>
                     ))}
 
-                    <Link to="/cart" className="header-nav-link cart-link">
-                        cart
-                        {cartCount > 0 && (
-                            <span className="cart-count">
-                                {cartCount}
-                            </span>
-                        )}
-                    </Link>
+                  <Link to="/cart" className="header-nav-link cart-link">
+                    cart
+                    {cartCount > 0 && (
+                        <span className="cart-count">
+                            {displayCount}
+                        </span>
+                    )}
+                </Link>
                 </nav>
             </div>
         </header>
